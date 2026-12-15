@@ -1,0 +1,272 @@
+# CI for the AI Terraform plan reviewer. Free, no secrets needed: the review
+# runs with a deterministic stand-in model on committed plan JSON fixtures.
+#
+# Every step is a script in scripts/, so the same commands run here and on a
+# laptop (docs/RUNBOOK.md part A).
+#
+#   lint ─────────┐
+#   unit-tests ───┤
+#   eval ─────────┼─► review-gate (the required check)
+#   infra ────────┤
+#   review ───────┘─► comment   (same-repository PRs only; never blocks)
+#   live-llm                     (only when vars.LLM_PROVIDER is set; never blocks)
+
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: read the code. Only the comment job gets
+# pull-requests: write, for itself (docs/adr/0003-job-summary-and-optional-comment.md).
+permissions:
+  contents: read
+
+# A new push to a pull request cancels that PR's older run. Runs on main get
+# a unique group (the run ID), so they are never cancelled mid-way.
+# cancel-in-progress stays a literal: Checkov's workflow parser skips the
+# file when it is an expression.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.13"
+  REPORT_DIR: reports
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Ruff (hash-locked), ShellCheck and actionlint (checksum verified)
+        run: |
+          python -m pip install --disable-pip-version-check --quiet --require-hashes -r config/requirements.txt
+          bash scripts/install-tools.sh shellcheck actionlint
+
+      - name: Lint
+        run: bash scripts/lint.sh
+
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Python packages (hash-locked)
+        run: python -m pip install --disable-pip-version-check --quiet --require-hashes -r config/requirements.txt
+
+      # Plan reading and redaction, rules, cost, prompt, provider adapters
+      # (local HTTP server), guardrails, Markdown, PR comment (API stub).
+      - name: pytest
+        run: bash scripts/unit-tests.sh
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: reports-unit-tests
+          path: reports/
+          retention-days: 14
+
+  eval:
+    name: Evaluation (facts and guardrails)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Python packages (hash-locked)
+        run: python -m pip install --disable-pip-version-check --quiet --require-hashes -r config/requirements.txt
+
+      # Precision and recall of fact extraction on the sample plans, and the
+      # guardrail checks: injection, hallucination, sensitive values,
+      # oversized plan, timeout, HTTP error, invalid JSON.
+      - name: Evaluate
+        run: python3 scripts/run_eval.py --out reports/eval --summary
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: reports-eval
+          path: reports/
+          retention-days: 14
+
+  infra:
+    name: Infrastructure (Terraform, TFLint, Checkov)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Terraform, TFLint (checksum verified) and Checkov (hash-locked)
+        run: bash scripts/install-tools.sh terraform tflint checkov
+
+      - name: Gate
+        env:
+          # tflint --init downloads the azurerm ruleset from GitHub releases;
+          # the token only avoids the anonymous API rate limit.
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash scripts/gate-iac.sh
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: reports-infra
+          path: reports/
+          retention-days: 14
+
+  review:
+    name: Plan review (stand-in model)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Python packages (hash-locked)
+        run: python -m pip install --disable-pip-version-check --quiet --require-hashes -r config/requirements.txt
+
+      # Reviews the plans listed in config/reviewer.yaml with the mock
+      # provider and writes the review to the job summary. Exit code 0 at any
+      # risk level: the review informs the approver, it does not block.
+      - name: Review
+        run: python3 scripts/review_plan.py --provider mock --out reports/review --summary
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: reports-review
+          path: reports/
+          retention-days: 30
+
+  comment:
+    name: PR comment (same-repository pull requests)
+    needs: review
+    # Fork pull requests get a read-only token, so they are skipped here and
+    # read the review in the job summary instead.
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: reports-review
+          path: reports
+
+      # One comment per pull request, updated on every push. Standard library
+      # only; exits 0 even when GitHub refuses the comment.
+      - name: Post or update the review comment
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/post_comment.py reports/review/review.md
+
+  live-llm:
+    name: Plan review (live model, optional)
+    # Runs only after a repository variable LLM_PROVIDER is set
+    # (docs/RUNBOOK.md part C); otherwise it shows as skipped.
+    if: ${{ vars.LLM_PROVIDER != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Python packages (hash-locked)
+        run: python -m pip install --disable-pip-version-check --quiet --require-hashes -r config/requirements.txt
+
+      # Without the secret (for example on a fork pull request) the provider
+      # is not configured and the review falls back to the rules' text.
+      - name: Review with the configured model
+        env:
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
+          LLM_ENDPOINT: ${{ vars.LLM_ENDPOINT }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+        run: python3 scripts/review_plan.py --out reports/live-review --summary
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: live-review
+          path: reports/live-review/
+          retention-days: 14
+
+  review-gate:
+    name: Review gate
+    needs: [lint, unit-tests, eval, infra, review]
+    # Runs even when a job failed, so the summary shows what failed.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        continue-on-error: true # a job that failed early may have no reports
+        with:
+          pattern: reports-*
+          path: reports
+
+      - name: Decide and summarise
+        env:
+          GATE_LINT: ${{ needs.lint.result }}
+          GATE_UNIT_TESTS: ${{ needs.unit-tests.result }}
+          GATE_EVAL: ${{ needs.eval.result }}
+          GATE_INFRA: ${{ needs.infra.result }}
+          GATE_REVIEW: ${{ needs.review.result }}
+        run: python3 scripts/quality_gate.py reports
