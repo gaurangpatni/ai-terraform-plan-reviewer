@@ -1,0 +1,26 @@
+# Settings for scripts/review_plan.py. No secrets here: keys come from
+# environment variables (reviewer/providers.py, docs/RUNBOOK.md part C).
+
+version: 1
+
+# Model used when LLM_PROVIDER is not set. CI uses the deterministic stand-in.
+# mock | azure-openai | openai-compatible | anthropic
+provider: mock
+
+# Plans the CI "Plan review" job reviews. In a real repository this would be
+# the `terraform show -json` file of the pull request (RUNBOOK part D). To see
+# another scenario on a pull request, change this list (RUNBOOK part B).
+plans:
+  - examples/plans/mixed-release.json
+
+limits:
+  max_prompt_chars: 12000   # system prompt + facts; lowest-severity facts are dropped first
+  max_fact_chars: 400       # each fact's text in the prompt
+  max_output_tokens: 1200
+  timeout_seconds: 30       # per model call; on timeout the review falls back to the rules' text
+
+providers:
+  azure-openai:
+    api_version: "2024-10-21"   # GA chat completions API; override with AZURE_OPENAI_API_VERSION
+  anthropic:
+    version: "2023-06-01"       # anthropic-version header

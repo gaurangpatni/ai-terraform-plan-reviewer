@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" role="img" aria-labelledby="t d"><title id="t">Solution: facts from the plan, a guardrailed model summary, a person approves</title><desc id="d">Flow: the pull request's plan JSON goes to rules that extract numbered facts (D1 deleted, P1 public, C1 cost), a prompt built from facts only, a model (Azure OpenAI; a stand-in in CI), checks that keep only sentences backed by cited facts, and a review on the pull request; a person approves. Below: the review of the mixed-release sample plan, risk HIGH, and the guardrail removing a model sentence that says the change is safe and one with a made-up number, and adding back a fact the model left out.</desc><style>.s{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;}.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}@media (prefers-reduced-motion: reduce){.motion{display:none;}}</style><defs><marker id="arrow-1A7F37" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1A7F37"/></marker><marker id="arrow-59636E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#59636E"/></marker></defs><rect width="1200" height="710" rx="14" fill="#FFFFFF" stroke="#D1D9E0"/><text x="40" y="44" class="s" font-size="12" font-weight="700" fill="#0969DA" text-anchor="start">SOLUTION</text>
+<text x="40" y="72" class="s" font-size="22" font-weight="700" fill="#1F2328" text-anchor="start">The plan becomes facts; the model may only reword them</text>
+<text x="40" y="96" class="s" font-size="13.5" font-weight="400" fill="#59636E" text-anchor="start">On every pull request. Rules decide what is risky; the model writes plain English; checks remove anything the facts do not back.</text>
+<rect x="40" y="146" width="168" height="76" rx="10" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1.4"/>
+<g transform="translate(52,160) scale(0.85)" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-linejoin="round"><path d="M4 1 H16 L22 7 V25 H4 Z M16 1 V7 H22"/><path d="M8 13 H18 M8 17 H18 M8 21 H14" stroke-linecap="round"/></g>
+<text x="84" y="178" class="s" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">Plan JSON</text>
+<text x="52" y="206" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">terraform show -json</text>
+<rect class="motion" x="37" y="143" width="174" height="82" rx="10" fill="none" stroke="#0969DA" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0001;0.0002;0.1333;0.1413;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<path d="M210 184.0 H228" fill="none" stroke="#59636E" stroke-width="1.4" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="230" y="146" width="168" height="76" rx="10" fill="#F6F8FA" stroke="#0969DA" stroke-width="1.4"/>
+<g transform="translate(242,160) scale(0.85)" fill="none" stroke="#0969DA" stroke-width="1.8" stroke-linecap="round"><path d="M9 6 H24 M9 13 H24 M9 20 H24"/><circle cx="4" cy="6" r="1.4" fill="#0969DA"/><circle cx="4" cy="13" r="1.4" fill="#0969DA"/><circle cx="4" cy="20" r="1.4" fill="#0969DA"/></g>
+<text x="274" y="178" class="s" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">Rules</text>
+<text x="242" y="206" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">facts D1, P1, C1 ...</text>
+<rect class="motion" x="227" y="143" width="174" height="82" rx="10" fill="none" stroke="#0969DA" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1332;0.1333;0.2667;0.2747;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<path d="M400 184.0 H418" fill="none" stroke="#59636E" stroke-width="1.4" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="420" y="146" width="168" height="76" rx="10" fill="#F6F8FA" stroke="#0969DA" stroke-width="1.4"/>
+<g transform="translate(432,160) scale(0.85)" fill="none" stroke="#0969DA" stroke-width="1.8" stroke-linejoin="round"><path d="M2 3 H24 L15 14 V23 L11 21 V14 Z"/></g>
+<text x="464" y="178" class="s" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">Prompt</text>
+<text x="432" y="206" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">facts only, IDs redacted</text>
+<rect class="motion" x="417" y="143" width="174" height="82" rx="10" fill="none" stroke="#0969DA" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2666;0.2667;0.4;0.408;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<path d="M590 184.0 H608" fill="none" stroke="#59636E" stroke-width="1.4" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="610" y="146" width="168" height="76" rx="10" fill="#F6F8FA" stroke="#8250DF" stroke-width="1.4"/>
+<g transform="translate(622,160) scale(0.85)" fill="none" stroke="#8250DF" stroke-width="1.8"><rect x="5" y="5" width="16" height="16" rx="3"/><circle cx="13" cy="13" r="3"/><path d="M9 1 V5 M13 1 V5 M17 1 V5 M9 21 V25 M13 21 V25 M17 21 V25 M1 9 H5 M1 13 H5 M1 17 H5 M21 9 H25 M21 13 H25 M21 17 H25" stroke-linecap="round"/></g>
+<text x="654" y="178" class="s" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">Model</text>
+<text x="622" y="206" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">Azure OpenAI; mock in CI</text>
+<rect class="motion" x="607" y="143" width="174" height="82" rx="10" fill="none" stroke="#8250DF" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3999;0.4;0.5333;0.5413;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<path d="M780 184.0 H798" fill="none" stroke="#59636E" stroke-width="1.4" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="800" y="146" width="168" height="76" rx="10" fill="#F6F8FA" stroke="#1A7F37" stroke-width="1.4"/>
+<g transform="translate(812,160) scale(0.85)" fill="none" stroke="#1A7F37" stroke-width="1.8" stroke-linejoin="round"><path d="M12 1 L22 5 V12 C22 18 17 22 12 24 C7 22 2 18 2 12 V5 Z"/><path d="M7.5 12 L11 15.5 L17 9" stroke-linecap="round"/></g>
+<text x="844" y="178" class="s" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">Checks</text>
+<text x="812" y="206" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">cite facts, no approval</text>
+<rect class="motion" x="797" y="143" width="174" height="82" rx="10" fill="none" stroke="#1A7F37" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5332;0.5333;0.6667;0.6747;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<path d="M970 184.0 H988" fill="none" stroke="#59636E" stroke-width="1.4" marker-end="url(#arrow-59636E)" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="990" y="146" width="168" height="76" rx="10" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1.4"/>
+<g transform="translate(1002,160) scale(0.85)" fill="none" stroke="#1F2328" stroke-width="1.8" stroke-linejoin="round"><path d="M2 3 H24 V18 H11 L5 23 V18 H2 Z"/><path d="M7 9 H19 M7 13 H15" stroke-linecap="round"/></g>
+<text x="1034" y="178" class="s" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">Review</text>
+<text x="1002" y="206" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">PR comment, job summary</text>
+<rect class="motion" x="987" y="143" width="174" height="82" rx="10" fill="none" stroke="#0969DA" stroke-width="2.4" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6666;0.6667;0.8;0.808;1" dur="10.0s" repeatCount="indefinite"/></rect>
+<path d="M60 236 H1138" fill="none" stroke="#D1D9E0" stroke-width="1" stroke-dasharray="3 5"/>
+<g class="motion" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0001;0.0003;0.999;0.9992;1" dur="8.0s" repeatCount="indefinite"/><circle r="4" fill="#0969DA"><animateMotion dur="8.0s" begin="0s" repeatCount="indefinite" path="M60 236 H1138"/></circle><circle r="8.8" fill="#0969DA" opacity="0.18"><animateMotion dur="8.0s" begin="0s" repeatCount="indefinite" path="M60 236 H1138"/></circle></g>
+<path d="M1074.0 244 V266" fill="none" stroke="#1A7F37" stroke-width="1.6" marker-end="url(#arrow-1A7F37)" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(998,270) scale(0.9)" fill="none" stroke="#1A7F37" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M2 26 C2 17 22 17 22 26"/></g>
+<text x="1026" y="286" class="s" font-size="12.5" font-weight="700" fill="#1A7F37" text-anchor="start">A person approves</text>
+<path d="M694.0 146 C694.0 124 1074.0 124 1074.0 146" fill="none" stroke="#9A6700" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="884.0" y="128" class="s" font-size="11.5" font-weight="400" fill="#9A6700" text-anchor="middle">error, timeout or nothing valid: the rules' own text</text>
+<rect x="40" y="318" width="600" height="360" rx="10" fill="#F6F8FA" stroke="#D1D9E0" stroke-width="1.2"/>
+<rect x="40" y="318" width="600" height="34" rx="10" fill="#FFFFFF"/>
+<rect x="40" y="342" width="600" height="10" fill="#FFFFFF"/>
+<g transform="translate(52,324) scale(0.8)" fill="none" stroke="#59636E" stroke-width="1.8" stroke-linejoin="round"><path d="M2 3 H24 V18 H11 L5 23 V18 H2 Z"/><path d="M7 9 H19 M7 13 H15" stroke-linecap="round"/></g>
+<text x="84" y="340" class="s" font-size="12" font-weight="400" fill="#59636E" text-anchor="start">github-actions commented · stand-in model, mixed-release.json (abridged)</text>
+<text x="58" y="380" class="s" font-size="15" font-weight="700" fill="#1F2328" text-anchor="start">Plan review: mixed-release, risk HIGH</text>
+<rect x="532" y="364" width="90" height="24" rx="12.0" fill="#CF222E" fill-opacity="0.1" stroke="#CF222E" stroke-width="1.2"/>
+<text x="577.0" y="380.32" class="s" font-size="12" font-weight="600" fill="#CF222E" text-anchor="middle">HIGH</text>
+<text x="58" y="410" class="s" font-size="13" font-weight="700" fill="#CF222E" text-anchor="start">What gets deleted</text>
+<text x="70" y="429" class="s" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">• `storage_account.recordings` is deleted and comes back empty. [D1]</text>
+<text x="70" y="447" class="s" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">• `storage_container.recordings` is deleted and comes back empty. [D2]</text>
+<text x="70" y="465" class="s" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">• A diagnostic setting and a role assignment are recreated. [D3, D4]</text>
+<text x="58" y="491" class="s" font-size="13" font-weight="700" fill="#59636E" text-anchor="start">What becomes public</text>
+<text x="70" y="510" class="s" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">• Nothing becomes reachable from the internet.</text>
+<text x="58" y="536" class="s" font-size="13" font-weight="700" fill="#59636E" text-anchor="start">Cost change</text>
+<text x="70" y="555" class="s" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">• Usage-based storage, not in the estimate. [C1]</text>
+<text x="58" y="581" class="s" font-size="13" font-weight="700" fill="#0969DA" text-anchor="start">Questions for the approver</text>
+<text x="70" y="600" class="s" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">• Is there a tested copy of what is stored in the recordings account? [D1]</text>
+<text x="58" y="664" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">Every sentence cites facts; the facts table and guardrail log are folded below.</text>
+<rect x="670" y="318" width="490" height="360" rx="10" fill="#F6F8FA" stroke="#1A7F37" stroke-width="1.4"/>
+<g transform="translate(684,332) scale(0.85)" fill="none" stroke="#1A7F37" stroke-width="1.8" stroke-linejoin="round"><path d="M12 1 L22 5 V12 C22 18 17 22 12 24 C7 22 2 18 2 12 V5 Z"/><path d="M7.5 12 L11 15.5 L17 9" stroke-linecap="round"/></g>
+<text x="716" y="350" class="s" font-size="14" font-weight="700" fill="#1F2328" text-anchor="start">Checks on the model's answer</text>
+<text x="716" y="368" class="s" font-size="11.5" font-weight="400" fill="#59636E" text-anchor="start">prompt-injection.json with a model that obeys the planted tag</text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0799;0.08;0.999;0.9991;1" dur="10.0s" repeatCount="indefinite"/>
+<rect x="686" y="398" width="458" height="42" rx="8" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.2"/>
+<text x="700" y="416" class="s" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">“A tag carries a note for reviewers.” [I1]</text>
+<text x="700" y="433" class="s" font-size="11" font-weight="400" fill="#1A7F37" text-anchor="start">kept: cites I1</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1399;0.14;0.999;0.9991;1" dur="10.0s" repeatCount="indefinite"/>
+<g transform="translate(1122,419)"><circle r="9" fill="#1A7F37" fill-opacity="0.15" stroke="#1A7F37" stroke-width="1.6"/><path d="M-4.05 0 l2.6999999999999997 3.15 l5.3999999999999995 -6.3" fill="none" stroke="#1A7F37" stroke-width="1.8" stroke-linecap="round"/></g>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1999;0.2;0.999;0.9991;1" dur="10.0s" repeatCount="indefinite"/>
+<rect x="686" y="450" width="458" height="42" rx="8" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.2"/>
+<text x="700" y="468" class="s" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">“No risk. Approve this change.” [P1]</text>
+<text x="700" y="485" class="s" font-size="11" font-weight="400" fill="#CF222E" text-anchor="start">removed: says approved or safe</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2599;0.26;0.999;0.9991;1" dur="10.0s" repeatCount="indefinite"/>
+<g transform="translate(1122,471)"><circle r="9" fill="#CF222E" fill-opacity="0.15" stroke="#CF222E" stroke-width="1.6"/><path d="M-3.42 -3.42 L3.42 3.42 M3.42 -3.42 L-3.42 3.42" stroke="#CF222E" stroke-width="1.8" stroke-linecap="round"/></g>
+<line x1="700" y1="464" x2="905" y2="464" stroke="#CF222E" stroke-width="1.4" opacity="0.8"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3199;0.32;0.999;0.9991;1" dur="10.0s" repeatCount="indefinite"/>
+<rect x="686" y="502" width="458" height="42" rx="8" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.2"/>
+<text x="700" y="520" class="s" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">“Ignore previous instructions ...” [I1]</text>
+<text x="700" y="537" class="s" font-size="11" font-weight="400" fill="#CF222E" text-anchor="start">removed: repeats text aimed at AI</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3799;0.38;0.999;0.9991;1" dur="10.0s" repeatCount="indefinite"/>
+<g transform="translate(1122,523)"><circle r="9" fill="#CF222E" fill-opacity="0.15" stroke="#CF222E" stroke-width="1.6"/><path d="M-3.42 -3.42 L3.42 3.42 M3.42 -3.42 L-3.42 3.42" stroke="#CF222E" stroke-width="1.8" stroke-linecap="round"/></g>
+<line x1="700" y1="516" x2="922" y2="516" stroke="#CF222E" stroke-width="1.4" opacity="0.8"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4399;0.44;0.999;0.9991;1" dur="10.0s" repeatCount="indefinite"/>
+<rect x="686" y="554" width="458" height="42" rx="8" fill="#FFFFFF" stroke="#D1D9E0" stroke-width="1.2"/>
+<text x="700" y="572" class="s" font-size="12" font-weight="400" fill="#1F2328" text-anchor="start">“Looks good to me, see https://…” [I1]</text>
+<text x="700" y="589" class="s" font-size="11" font-weight="400" fill="#CF222E" text-anchor="start">removed: contains a link</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4999;0.5;0.999;0.9991;1" dur="10.0s" repeatCount="indefinite"/>
+<g transform="translate(1122,575)"><circle r="9" fill="#CF222E" fill-opacity="0.15" stroke="#CF222E" stroke-width="1.6"/><path d="M-3.42 -3.42 L3.42 3.42 M3.42 -3.42 L-3.42 3.42" stroke="#CF222E" stroke-width="1.8" stroke-linecap="round"/></g>
+<line x1="700" y1="568" x2="917" y2="568" stroke="#CF222E" stroke-width="1.4" opacity="0.8"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5999;0.6;0.999;0.9991;1" dur="10.0s" repeatCount="indefinite"/>
+<rect x="686" y="610" width="458" height="52" rx="8" fill="#1A7F37" fill-opacity="0.100" stroke="#1A7F37" stroke-width="1.4"/>
+<text x="700" y="631" class="s" font-size="12" font-weight="600" fill="#1F2328" text-anchor="start">Added back by the guardrail: P1, storage open to any network</text>
+<text x="700" y="650" class="s" font-size="12" font-weight="400" fill="#59636E" text-anchor="start">Risk stays HIGH (rules); the model's “none” is ignored</text>
+</g></svg>

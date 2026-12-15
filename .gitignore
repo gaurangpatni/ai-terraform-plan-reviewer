@@ -1,0 +1,32 @@
+# Tool binaries and the provider cache written by scripts/install-tools.sh and gate-iac.sh
+.tools/
+
+# Reports written by the scripts
+reports/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Terraform (CI runs init -backend=false; nothing is applied from this repository)
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+tfplan
+*.tfplan
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local secrets (never committed)
+.env
+.env.*

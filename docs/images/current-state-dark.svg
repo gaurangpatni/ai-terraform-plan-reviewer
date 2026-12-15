@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="t d"><title id="t">Current state: an approver scrolls a long Terraform plan and approves</title><desc id="d">A terminal shows the Terraform plan of a release scrolling past. Among routine in-place updates, one line says the storage account with the drive recordings must be replaced because its name changes. The engineering manager sees 'looks routine' and clicks Approve; the next morning the recordings account has been recreated empty. Five cards: hundreds of lines, a replace reads like an edit, public access is one attribute, cost is not in the plan, approvals become a habit.</desc><style>.s{font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;}.m{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}@media (prefers-reduced-motion: reduce){.motion{display:none;}}</style><defs></defs><rect width="1200" height="660" rx="14" fill="#0D1117" stroke="#30363D"/><text x="40" y="44" class="s" font-size="12" font-weight="700" fill="#2F81F7" text-anchor="start">CURRENT STATE</text>
+<text x="40" y="72" class="s" font-size="22" font-weight="700" fill="#E6EDF3" text-anchor="start">Approving plans nobody can read</text>
+<text x="40" y="96" class="s" font-size="13.5" font-weight="400" fill="#7D8590" text-anchor="start">Scenario: fleet operations portal, Berlin. Changes need a manager's or architect's approval; the plan is the only evidence.</text>
+<rect x="40" y="122" width="640" height="360" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1.2"/>
+<rect x="40" y="122" width="640" height="30" rx="10" fill="#161B22"/>
+<rect x="40" y="142" width="640" height="10" fill="#161B22"/>
+<circle cx="58" cy="137" r="5" fill="#F85149" opacity="0.8"/>
+<circle cx="74" cy="137" r="5" fill="#D29922" opacity="0.8"/>
+<circle cx="90" cy="137" r="5" fill="#3FB950" opacity="0.8"/>
+<text x="110" y="142" class="m" font-size="12" font-weight="400" fill="#7D8590" text-anchor="start">pull request #418 · terraform plan (release 2026.12)</text>
+<defs><clipPath id="term"><rect x="41" y="153" width="638" height="328"/></clipPath></defs>
+<g clip-path="url(#term)"><g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 -336;0 -336" keyTimes="0;0.06;0.66;1" dur="12.0s" repeatCount="indefinite"/>
+<text x="54" y="174" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">Terraform will perform the following actions:</text>
+<text x="54" y="191" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve"></text>
+<text x="54" y="208" class="m" font-size="11.5" fill="#D29922" xml:space="preserve">  # azurerm_key_vault_secret.signing_key will be updated in-place</text>
+<text x="54" y="225" class="m" font-size="11.5" fill="#D29922" xml:space="preserve">  ~ resource &quot;azurerm_key_vault_secret&quot; &quot;signing_key&quot; {</text>
+<text x="54" y="242" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">        id    = &quot;https://kv-fleetops-prod-gwc.vault.azure.net/...&quot;</text>
+<text x="54" y="259" class="m" font-size="11.5" fill="#D29922" xml:space="preserve">      ~ value = (sensitive value)</text>
+<text x="54" y="276" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">        # (6 unchanged attributes hidden)</text>
+<text x="54" y="293" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">    }</text>
+<text x="54" y="310" class="m" font-size="11.5" fill="#D29922" xml:space="preserve">  # azurerm_linux_web_app.portal will be updated in-place</text>
+<text x="54" y="327" class="m" font-size="11.5" fill="#D29922" xml:space="preserve">  ~ resource &quot;azurerm_linux_web_app&quot; &quot;portal&quot; {</text>
+<text x="54" y="344" class="m" font-size="11.5" fill="#D29922" xml:space="preserve">      ~ app_settings = {</text>
+<text x="54" y="361" class="m" font-size="11.5" fill="#D29922" xml:space="preserve">          ~ &quot;LINK_TTL_MINUTES&quot;       = &quot;15&quot; -&gt; &quot;60&quot;</text>
+<text x="54" y="378" class="m" font-size="11.5" fill="#D29922" xml:space="preserve">          ~ &quot;RECORDINGS_ACCOUNT_URL&quot; = &quot;https://stfleet...&quot; -&gt; (known after apply)</text>
+<text x="54" y="395" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">        }</text>
+<text x="54" y="412" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">        # (41 unchanged attributes hidden)</text>
+<text x="54" y="429" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">        # (5 unchanged blocks hidden)</text>
+<text x="54" y="446" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">    }</text>
+<text x="54" y="463" class="m" font-size="11.5" fill="#E6EDF3" xml:space="preserve">  # azurerm_monitor_diagnostic_setting.recordings_blob must be replaced</text>
+<text x="54" y="480" class="m" font-size="11.5" fill="#E6EDF3" xml:space="preserve">-/+ resource &quot;azurerm_monitor_diagnostic_setting&quot; &quot;recordings_blob&quot; {</text>
+<text x="54" y="497" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">      ~ target_resource_id = (known after apply) # forces replacement</text>
+<text x="54" y="514" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">        # (3 unchanged blocks hidden)</text>
+<text x="54" y="531" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">    }</text>
+<text x="54" y="548" class="m" font-size="11.5" fill="#E6EDF3" xml:space="preserve">  # azurerm_role_assignment.portal_recordings must be replaced</text>
+<text x="54" y="565" class="m" font-size="11.5" fill="#E6EDF3" xml:space="preserve">-/+ resource &quot;azurerm_role_assignment&quot; &quot;portal_recordings&quot; {</text>
+<text x="54" y="582" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">      ~ scope = (known after apply) # forces replacement</text>
+<text x="54" y="599" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">    }</text>
+<rect class="motion" x="46" y="604" width="628" height="17" fill="#F85149" opacity="0"><animate attributeName="opacity" values="0;0;0.22;0.22;0" keyTimes="0;0.78;0.8;0.98;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<text x="54" y="616" class="m" font-size="11.5" fill="#E6EDF3" xml:space="preserve">  # azurerm_storage_account.recordings must be replaced</text>
+<rect class="motion" x="46" y="621" width="628" height="17" fill="#F85149" opacity="0"><animate attributeName="opacity" values="0;0;0.22;0.22;0" keyTimes="0;0.78;0.8;0.98;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<text x="54" y="633" class="m" font-size="11.5" fill="#E6EDF3" xml:space="preserve">-/+ resource &quot;azurerm_storage_account&quot; &quot;recordings&quot; {</text>
+<rect class="motion" x="46" y="638" width="628" height="17" fill="#F85149" opacity="0"><animate attributeName="opacity" values="0;0;0.22;0.22;0" keyTimes="0;0.78;0.8;0.98;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<text x="54" y="650" class="m" font-size="11.5" fill="#E6EDF3" xml:space="preserve">      ~ name = &quot;stfleetrecprodgwc&quot; -&gt; &quot;strecordingsprodgwc&quot; # forces replacement</text>
+<text x="54" y="667" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">      ~ primary_blob_endpoint = (known after apply)</text>
+<text x="54" y="684" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">        # (52 unchanged attributes hidden)</text>
+<text x="54" y="701" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">    }</text>
+<text x="54" y="718" class="m" font-size="11.5" fill="#E6EDF3" xml:space="preserve">  # azurerm_storage_container.recordings must be replaced</text>
+<text x="54" y="735" class="m" font-size="11.5" fill="#E6EDF3" xml:space="preserve">-/+ resource &quot;azurerm_storage_container&quot; &quot;recordings&quot; {</text>
+<text x="54" y="752" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">      ~ storage_account_id = (known after apply) # forces replacement</text>
+<text x="54" y="769" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">    }</text>
+<text x="54" y="786" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve"></text>
+<text x="54" y="803" class="m" font-size="11.5" fill="#7D8590" xml:space="preserve">Plan: 4 to add, 2 to change, 4 to destroy.</text>
+</g></g>
+<text x="40" y="504" class="s" font-size="12" font-weight="400" fill="#7D8590" text-anchor="start">Forty lines shown; a real plan with all attributes runs to hundreds.</text>
+<g transform="translate(730,140) scale(1.3)" fill="none" stroke="#E6EDF3" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M2 26 C2 17 22 17 22 26"/></g>
+<text x="774" y="156" class="s" font-size="14" font-weight="700" fill="#E6EDF3" text-anchor="start">Engineering manager</text>
+<text x="774" y="175" class="s" font-size="12" font-weight="400" fill="#7D8590" text-anchor="start">17:40, eleventh approval today</text>
+<rect x="730" y="198" width="420" height="54" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="746" y="222" class="s" font-size="12.5" font-weight="400" fill="#E6EDF3" text-anchor="start">“Mostly ~ update in-place, an app setting,</text>
+<text x="746" y="240" class="s" font-size="12.5" font-weight="400" fill="#E6EDF3" text-anchor="start">a secret rotation. Looks routine.”</text>
+<rect x="730" y="272" width="160" height="38" rx="8" fill="#3FB950" fill-opacity="0.9"/>
+<text x="810" y="296" class="s" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Approve</text>
+<rect class="motion" x="726" y="268" width="168" height="46" rx="10" fill="none" stroke="#3FB950" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6799;0.68;0.76;0.768;1" dur="12.0s" repeatCount="indefinite"/></rect>
+<g class="motion" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6999;0.7;0.999;0.9991;1" dur="12.0s" repeatCount="indefinite"/>
+<g transform="translate(920,291)"><circle r="11" fill="#3FB950" fill-opacity="0.15" stroke="#3FB950" stroke-width="1.6"/><path d="M-4.95 0 l3.3 3.8499999999999996 l6.6 -7.699999999999999" fill="none" stroke="#3FB950" stroke-width="1.8" stroke-linecap="round"/></g>
+<text x="940" y="296" class="s" font-size="12.5" font-weight="400" fill="#7D8590" text-anchor="start">approved, merged, applied</text>
+</g>
+<g class="motion" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7999;0.8;0.999;0.9991;1" dur="12.0s" repeatCount="indefinite"/>
+<rect x="730" y="332" width="420" height="118" rx="10" fill="#F85149" fill-opacity="0.160" stroke="#F85149" stroke-width="1.4"/>
+<g transform="translate(748,350) scale(1.1)" fill="none" stroke="#F85149" stroke-width="1.8"><ellipse cx="12" cy="5" rx="10" ry="4"/><path d="M2 5 V21 C2 26 22 26 22 21 V5 M2 13 C2 18 22 18 22 13"/></g>
+<text x="788" y="362" class="s" font-size="13.5" font-weight="700" fill="#F85149" text-anchor="start">Next morning</text>
+<text x="788" y="382" class="s" font-size="12.5" font-weight="400" fill="#E6EDF3" text-anchor="start">The recordings account was recreated empty.</text>
+<text x="788" y="400" class="s" font-size="12.5" font-weight="400" fill="#7D8590" text-anchor="start">The rename forced a replacement: one line,</text>
+<text x="788" y="418" class="s" font-size="12.5" font-weight="400" fill="#7D8590" text-anchor="start">-/+, among the routine updates.</text>
+<text x="788" y="436" class="s" font-size="12.5" font-weight="400" fill="#7D8590" text-anchor="start">Reports point at clips that no longer exist.</text>
+</g>
+<g><animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.7999;0.8;0.999;0.9991;1" dur="12.0s" repeatCount="indefinite"/>
+<rect x="730" y="332" width="420" height="118" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="940" y="386" class="s" font-size="12.5" font-weight="400" fill="#7D8590" text-anchor="middle">what happens after Approve</text>
+</g>
+<rect x="40" y="520" width="212" height="104" rx="10" fill="#161B22" stroke="#7D8590" stroke-width="1.3"/>
+<g transform="translate(52,532) scale(0.8)" fill="none" stroke="#7D8590" stroke-width="1.8" stroke-linecap="round"><path d="M9 6 H24 M9 13 H24 M9 20 H24"/><circle cx="4" cy="6" r="1.4" fill="#7D8590"/><circle cx="4" cy="13" r="1.4" fill="#7D8590"/><circle cx="4" cy="20" r="1.4" fill="#7D8590"/></g>
+<text x="84" y="547" class="s" font-size="13" font-weight="700" fill="#E6EDF3" text-anchor="start">Hundreds of lines</text>
+<text x="54" y="570" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">Attributes, IDs and</text>
+<text x="54" y="586" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">(known after apply)</text>
+<rect x="267" y="520" width="212" height="104" rx="10" fill="#161B22" stroke="#F85149" stroke-width="1.3"/>
+<g transform="translate(279,532) scale(0.8)" fill="none" stroke="#F85149" stroke-width="1.8"><ellipse cx="12" cy="5" rx="10" ry="4"/><path d="M2 5 V21 C2 26 22 26 22 21 V5 M2 13 C2 18 22 18 22 13"/></g>
+<text x="311" y="547" class="s" font-size="13" font-weight="700" fill="#E6EDF3" text-anchor="start">Replace looks like edit</text>
+<text x="281" y="570" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">-/+ hides a delete</text>
+<text x="281" y="586" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">of the data in it</text>
+<rect x="494" y="520" width="212" height="104" rx="10" fill="#161B22" stroke="#D29922" stroke-width="1.3"/>
+<g transform="translate(506,532) scale(0.8)" fill="none" stroke="#D29922" stroke-width="1.8" stroke-linejoin="round"><path d="M7 21 H20 A5 5 0 0 0 20 11 A7 7 0 0 0 6.5 12 A4.5 4.5 0 0 0 7 21 Z"/></g>
+<text x="538" y="547" class="s" font-size="13" font-weight="700" fill="#E6EDF3" text-anchor="start">Public is one attribute</text>
+<text x="508" y="570" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">default_action =</text>
+<text x="508" y="586" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">&quot;Allow&quot; opens a store</text>
+<rect x="721" y="520" width="212" height="104" rx="10" fill="#161B22" stroke="#D29922" stroke-width="1.3"/>
+<g transform="translate(733,532) scale(0.8)" fill="none" stroke="#D29922" stroke-width="1.8" stroke-linejoin="round"><path d="M3 1 H21 V25 L18 23 L15 25 L12 23 L9 25 L6 23 L3 25 Z"/><path d="M7 7 H17 M7 12 H17 M7 17 H13" stroke-linecap="round"/></g>
+<text x="765" y="547" class="s" font-size="13" font-weight="700" fill="#E6EDF3" text-anchor="start">Cost is not in the plan</text>
+<text x="735" y="570" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">A new VM shows as</text>
+<text x="735" y="586" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">+ create, no price</text>
+<rect x="948" y="520" width="212" height="104" rx="10" fill="#161B22" stroke="#A371F7" stroke-width="1.3"/>
+<g transform="translate(960,532) scale(0.8)" fill="none" stroke="#A371F7" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M2 26 C2 17 22 17 22 26"/></g>
+<text x="992" y="547" class="s" font-size="13" font-weight="700" fill="#E6EDF3" text-anchor="start">Approval as habit</text>
+<text x="962" y="570" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">No time to ask the</text>
+<text x="962" y="586" class="s" font-size="11.5" font-weight="400" fill="#7D8590" text-anchor="start">author what it means</text></svg>

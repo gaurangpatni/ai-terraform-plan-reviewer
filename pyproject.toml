@@ -1,0 +1,26 @@
+[project]
+name = "ai-terraform-plan-reviewer"
+version = "1.0.0"
+description = "Plain-English risk and cost review of Terraform plans: deterministic facts, a guardrailed LLM summary, a person approves"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+extend-exclude = [".tools", "reports"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["reviewer"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S104", "S105", "S106"]
+# 0.0.0.0 here is a firewall value being detected, not a socket binding.
+"reviewer/rules.py" = ["S104"]

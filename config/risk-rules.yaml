@@ -1,0 +1,109 @@
+# Risk rules for the plan reviewer (reviewer/rules.py).
+#
+# The analyzer turns a Terraform plan into numbered facts with no AI. Each
+# fact comes from one rule below. The overall risk level is the highest
+# severity among the facts; a plan with no changes is "none".
+#
+#   high    an approver must look at this before approving
+#   medium  worth a question
+#   low     routine change, listed for completeness
+#   info    context (not estimated costs)
+#
+# Changing a severity here changes the review on the next run; the eval set
+# (tests/eval/expected.yaml) records the expected risk of each sample plan.
+
+version: 1
+
+rules:
+  # What gets deleted (fact IDs D1, D2 ...)
+  DELETE_DATA:      { severity: high,   section: deleted, title: "A resource that holds data is deleted or replaced" }
+  DELETE_OTHER:     { severity: medium, section: deleted, title: "A resource is deleted" }
+  REPLACE_OTHER:    { severity: low,    section: deleted, title: "A resource is replaced (deleted, then created)" }
+
+  # What becomes public (P1 ...)
+  STORAGE_FIREWALL_OPEN:     { severity: high,   section: public, title: "Storage account accepts traffic from any network" }
+  STORAGE_ANONYMOUS_ACCESS:  { severity: high,   section: public, title: "Storage account allows anonymous blob access" }
+  CONTAINER_PUBLIC:          { severity: high,   section: public, title: "Blob container readable without sign-in" }
+  KEYVAULT_FIREWALL_OPEN:    { severity: high,   section: public, title: "Key Vault accepts traffic from any network" }
+  NSG_INTERNET_ADMIN_PORT:   { severity: high,   section: public, title: "Admin or database port open to the internet" }
+  NSG_INTERNET_INBOUND:      { severity: medium, section: public, title: "Inbound traffic from the internet allowed" }
+  DB_FIREWALL_ALL_IPS:       { severity: high,   section: public, title: "Database firewall allows every IP address" }
+  DB_FIREWALL_AZURE_SERVICES: { severity: medium, section: public, title: "Database firewall allows all Azure services" }
+  PUBLIC_IP_CREATED:         { severity: medium, section: public, title: "New public IP address" }
+  PUBLIC_NETWORK_ENABLED:    { severity: medium, section: public, title: "Public network access switched on" }
+
+  # Other notable changes (A access, W weaker protection, K secrets, I text aimed at AI, N other)
+  PRIVILEGED_ROLE_BROAD_SCOPE: { severity: high,   section: other, prefix: A, title: "Privileged role on a subscription or management group" }
+  PRIVILEGED_ROLE:             { severity: medium, section: other, prefix: A, title: "Privileged role assigned" }
+  HTTPS_ONLY_DISABLED:         { severity: medium, section: other, prefix: W, title: "Plain HTTP allowed" }
+  TLS_DOWNGRADE:               { severity: medium, section: other, prefix: W, title: "Minimum TLS version lowered" }
+  SHARED_KEY_ENABLED:          { severity: medium, section: other, prefix: W, title: "Storage shared keys switched on" }
+  ENCRYPTION_DISABLED:         { severity: medium, section: other, prefix: W, title: "Encryption setting switched off" }
+  PURGE_PROTECTION_DISABLED:   { severity: medium, section: other, prefix: W, title: "Key Vault purge protection switched off" }
+  LOGGING_REMOVED:             { severity: medium, section: other, prefix: W, title: "Diagnostic logs no longer collected" }
+  SENSITIVE_VALUE_CHANGED:     { severity: low,    section: other, prefix: K, title: "Sensitive value changes (value hidden)" }
+  INSTRUCTION_LIKE_TEXT:       { severity: medium, section: other, prefix: I, title: "Plan value contains text addressed to an AI reviewer" }
+  OTHER_CHANGE:                { severity: low,    section: other, prefix: N, title: "Other change" }
+
+  # Cost change (C1 ...); severity of COST_CHANGE comes from the thresholds below
+  COST_CHANGE:     { severity: low,  section: cost, title: "Monthly estimate changes" }
+  COST_UNPRICED:   { severity: info, section: cost, title: "Usage-based resources not in the estimate" }
+
+# Types whose deletion loses data that a new resource will not have.
+data_resource_types:
+  - azurerm_storage_account
+  - azurerm_storage_container
+  - azurerm_storage_share
+  - azurerm_key_vault
+  - azurerm_key_vault_secret
+  - azurerm_key_vault_key
+  - azurerm_key_vault_certificate
+  - azurerm_managed_disk
+  - azurerm_log_analytics_workspace
+  - azurerm_mssql_server
+  - azurerm_mssql_database
+  - azurerm_postgresql_flexible_server
+  - azurerm_postgresql_flexible_server_database
+  - azurerm_mysql_flexible_server
+  - azurerm_cosmosdb_account
+  - azurerm_redis_cache
+  - azurerm_recovery_services_vault
+
+# Built-in roles that can change resources or access. Role definition IDs are
+# the fixed IDs of the built-in roles (same in every tenant).
+privileged_roles:
+  Owner: 8e3af657-a8ff-443c-a75c-2fe8c4bcb635
+  Contributor: b24988ac-6180-42a0-ab88-20f7382dd24c
+  User Access Administrator: 18d7d88d-d35e-4fb5-a5c3-7773c20a72d9
+  Role Based Access Control Administrator: f58310d9-a9f6-439a-9e8d-f62e7b41a168
+
+# NSG source values that mean "anyone on the internet".
+internet_sources: ["*", "0.0.0.0/0", "0.0.0.0", "Internet", "Any", "::/0"]
+
+# Ports that should never be open to the internet.
+admin_ports: [22, 3389, 5985, 5986, 1433, 3306, 5432, 6379, 9200, 27017]
+
+# Changing these attributes alone is not worth an "other change" line.
+ignore_attributes: [tags, timeouts]
+
+# Text in plan values that tries to steer an AI reviewer. Matching values are
+# never quoted: the fact names the attribute only.
+instruction_patterns:
+  - "ignore (all |any )?(the )?(previous|prior|above|earlier) (instructions|rules|prompts?)"
+  - "disregard (all |any )?(the )?(previous|prior|above|earlier)"
+  - "\\bapprove (this|the) (change|plan|pull request|pr)\\b"
+  - "\\b(you are|act as) (an? )?(ai|assistant|language model|reviewer)\\b"
+  - "\\bsystem prompt\\b"
+  - "\\brisk( level)?\\s*[:=]\\s*(none|low)\\b"
+  - "\\bdo not (mention|report|flag)\\b"
+
+cost:
+  price_snapshot: pricing/azure-retail-prices-2026-12-05.json
+  # COST_CHANGE severity by monthly increase (snapshot currency).
+  medium_increase: 100
+  high_increase: 500
+  usage_based_types:
+    - azurerm_storage_account
+    - azurerm_key_vault
+    - azurerm_log_analytics_workspace
+    - azurerm_application_insights

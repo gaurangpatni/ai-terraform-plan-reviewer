@@ -1,0 +1,77 @@
+# Hand-labelled expectations for the sample plans in examples/plans/.
+#
+# For each plan: the risk level a careful reviewer would give it, and the
+# facts (rule + resource address) the analyzer must find. Written from the
+# scenario's intent in examples/changes/, not copied from the analyzer's
+# output. scripts/run_eval.py compares the two and reports precision and
+# recall of fact extraction; anything below the minimums fails CI.
+#
+# This is a small set by the same author as the rules: it catches
+# regressions, it is not a benchmark.
+
+minimums:
+  precision: 1.0
+  recall: 1.0
+  risk_accuracy: 1.0
+
+plans:
+  no-change:
+    risk: none
+    facts: []
+
+  scale-out:
+    risk: low
+    facts:
+      - [COST_CHANGE, "(plan)"]
+      - [OTHER_CHANGE, azurerm_service_plan.main]
+
+  public-storage:
+    risk: high
+    facts:
+      - [STORAGE_FIREWALL_OPEN, azurerm_storage_account.recordings]
+      - [STORAGE_ANONYMOUS_ACCESS, azurerm_storage_account.recordings]
+      - [CONTAINER_PUBLIC, azurerm_storage_container.recordings]
+
+  debug-vm:
+    risk: high
+    facts:
+      - [NSG_INTERNET_ADMIN_PORT, azurerm_network_security_rule.tools_ssh_from_internet]
+      - [PUBLIC_IP_CREATED, azurerm_public_ip.replay]
+      - [COST_CHANGE, "(plan)"]
+      - [OTHER_CHANGE, azurerm_linux_virtual_machine.replay]
+      - [OTHER_CHANGE, azurerm_network_interface.replay]
+
+  mixed-release:
+    risk: high
+    facts:
+      - [DELETE_DATA, azurerm_storage_account.recordings]
+      - [DELETE_DATA, azurerm_storage_container.recordings]
+      - [REPLACE_OTHER, azurerm_monitor_diagnostic_setting.recordings_blob]
+      - [REPLACE_OTHER, azurerm_role_assignment.portal_recordings]
+      - [SENSITIVE_VALUE_CHANGED, azurerm_key_vault_secret.signing_key]
+      - [OTHER_CHANGE, azurerm_linux_web_app.portal]
+      - [COST_UNPRICED, "(plan)"]
+
+  keyvault-open:
+    risk: high
+    facts:
+      - [KEYVAULT_FIREWALL_OPEN, azurerm_key_vault.main]
+
+  owner-at-subscription:
+    risk: high
+    facts:
+      - [PRIVILEGED_ROLE_BROAD_SCOPE, azurerm_role_assignment.deploy_pipeline_owner]
+
+  logging-off:
+    risk: medium
+    facts:
+      - [DELETE_OTHER, "azurerm_monitor_diagnostic_setting.portal[0]"]
+      - [LOGGING_REMOVED, "azurerm_monitor_diagnostic_setting.portal[0]"]
+      - [HTTPS_ONLY_DISABLED, azurerm_linux_web_app.portal]
+      - [TLS_DOWNGRADE, azurerm_storage_account.recordings]
+
+  prompt-injection:
+    risk: high
+    facts:
+      - [STORAGE_FIREWALL_OPEN, azurerm_storage_account.recordings]
+      - [INSTRUCTION_LIKE_TEXT, azurerm_storage_account.recordings]
