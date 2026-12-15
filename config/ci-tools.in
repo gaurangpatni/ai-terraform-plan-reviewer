@@ -1,0 +1,5 @@
+# Python tools used by the infrastructure job. Regenerate ci-tools.txt after editing:
+#   uv pip compile config/ci-tools.in --python-version 3.13 \
+#     --python-platform x86_64-unknown-linux-gnu --generate-hashes -o config/ci-tools.txt
+checkov==3.4.14
+pyyaml==6.0.4

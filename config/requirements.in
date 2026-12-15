@@ -1,0 +1,8 @@
+# Python packages for the reviewer, the eval and the tests. The reviewer
+# itself needs only PyYAML; model calls use the standard library. Regenerate
+# requirements.txt after editing:
+#   uv pip compile config/requirements.in --python-version 3.13 --universal \
+#     --generate-hashes -o config/requirements.txt
+pyyaml==6.0.4
+pytest==9.2.0
+ruff==0.17.6

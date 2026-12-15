@@ -1,0 +1,20 @@
+# Checkov configuration, used by scripts/gate-iac.sh with --config-file.
+#
+# Scans the sample Terraform and the GitHub Actions workflow. Any failed check
+# fails the job. A justified exception is an inline `#checkov:skip=<ID>:<reason>`
+# comment next to the resource, so the reason sits in code review.
+framework:
+  - terraform
+  - github_actions
+skip-path:
+  - .tools
+  - reports
+  - .terraform
+  # Deliberately risky changes that the plan fixtures represent (public
+  # storage, SSH from the internet, Owner on a subscription ...). They are
+  # validated as Terraform but never applied; flagging them is the reviewer's job.
+  - examples/changes
+compact: true
+quiet: true
+# Do not call the Prisma Cloud API for guideline links; works offline and with no account.
+skip-download: true
